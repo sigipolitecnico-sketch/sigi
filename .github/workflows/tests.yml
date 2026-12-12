@@ -1,0 +1,66 @@
+name: pruebas
+
+# Corre todas las pruebas (PostgreSQL 16 real) en cada cambio propuesto a main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sigi
+          POSTGRES_PASSWORD: sigi
+          POSTGRES_DB: sigi_testing
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U sigi" --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: sigi_testing
+      DB_USERNAME: sigi
+      DB_PASSWORD: sigi
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, intl, zip, gd, bcmath
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Dependencias
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+
+      - name: Interfaz (tipos, lint, formato y compilación)
+        run: npm run verificar
+
+      - name: Configuración de pruebas
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          cp .env .env.testing
+
+      - name: Estilo PHP (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Pruebas
+        run: php artisan test

@@ -1,0 +1,29 @@
+SIGI - I.E. Politecnico Rafael Santiago Loayza Guevara
+=======================================================
+
+INSTALAR (una sola vez)
+  1. Copie esta carpeta "SIGI" a C:\  (debe quedar C:\SIGI).
+     Evite carpetas con tildes o la letra n con tilde en el nombre.
+  2. Doble clic en "INSTALAR SIGI.bat".
+     - No necesita internet ni permisos de administrador.
+     - Crea la base de datos, el ano escolar 2026, las 35 secciones (1ro a 5to, A a G),
+       los 10 talleres con sus modulos formativos y matricula a los alumnos del SIAGIE.
+     - Al final le pide el nombre, usuario y contrasena del Administrador.
+  3. En el escritorio aparecen "SIGI - Iniciar" y "SIGI - Detener".
+
+USO DIARIO
+  - "SIGI - Iniciar": enciende SIGI y abre el navegador (http://127.0.0.1:8000).
+  - "SIGI - Detener": lo apaga. Hagalo antes de apagar la PC.
+
+SI ALGO FALLA
+  - "PHP no inicia": instale "Microsoft Visual C++ Redistributable 2015-2022 x64"
+    (gratis, de microsoft.com) y vuelva a ejecutar INSTALAR SIGI.bat.
+  - "La base de datos no inicio": revise runtime\pg.log.
+  - Para empezar de cero: ejecute DETENER SIGI, borre la carpeta runtime\pgdata y el
+    archivo app\.env, y vuelva a ejecutar INSTALAR SIGI.bat.
+
+QUE CONTIENE
+  app\        el sistema SIGI
+  runtime\    PHP 8.4 y PostgreSQL 16 portables (solo para esta carpeta)
+  datos\      reportes SIAGIE 2026 usados para la matricula inicial (datos personales:
+              no compartir)
