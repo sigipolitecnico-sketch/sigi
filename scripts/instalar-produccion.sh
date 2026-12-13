@@ -341,7 +341,9 @@ systemctl restart systemd-journald || true
 # -----------------------------------------------------------------------------
 paso "9/10 Tarea programada (reintentos de vouchers y depuraciones) + logrotate con tope 50 MB"
 CRON_LINEA="* * * * * cd ${RUTA} && ${PHP_BIN} artisan schedule:run >> /dev/null 2>&1"
-( crontab -u "$USUARIO_APP" -l 2>/dev/null | grep -v "artisan schedule:run" ; echo "$CRON_LINEA" ) | crontab -u "$USUARIO_APP" -
+# En un servidor nuevo el usuario no tiene crontab: "crontab -l" y "grep" fallan y, con
+# "set -e" + pipefail, cortaban la instalacion. Por eso "|| true".
+{ crontab -u "$USUARIO_APP" -l 2>/dev/null | grep -v "artisan schedule:run" || true; echo "$CRON_LINEA"; } | crontab -u "$USUARIO_APP" -
 
 cat > /etc/logrotate.d/sigi <<EOF
 ${RUTA}/storage/logs/*.log
