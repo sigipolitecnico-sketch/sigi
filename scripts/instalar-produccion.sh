@@ -198,7 +198,8 @@ pm.max_spare_servers = 3
 pm.max_requests = 500
 php_admin_value[upload_max_filesize] = 30M
 php_admin_value[post_max_size] = 32M
-php_admin_value[memory_limit] = 512M
+; margen para reportes grandes (los PDF de listas ya usan poca memoria)
+php_admin_value[memory_limit] = 1024M
 php_admin_value[error_log] = /var/log/php8.4-fpm-sigi.log
 EOF
 systemctl enable php8.4-fpm

@@ -23,7 +23,7 @@ Este archivo es el contrato técnico y funcional obligatorio (equivalente a `REG
 ## 1. Stack (cerrado)
 - **Backend:** PHP 8.4+, Laravel 12 (starter kit oficial Inertia + React + TypeScript), PostgreSQL 16+.
 - **Frontend:** React 19 + TypeScript + Inertia.js v2, Tailwind CSS v4 + componentes propios `components/sigi/` + `lucide-react`, Node 22 LTS o superior + Vite.
-- **Paquetes autorizados:** `spatie/laravel-permission`, `maatwebsite/excel`, `barryvdh/laravel-dompdf`, `pdfjs-dist` / `pdf-lib` (visor y división de páginas PDF en Modo Lote de vouchers), cliente/driver Google Drive API v3 con OAuth 2.0 (para subida en cola de vouchers en `GestionTalleres`).
+- **Paquetes autorizados:** `spatie/laravel-permission`, `maatwebsite/excel`, `barryvdh/laravel-dompdf`, `setasign/fpdf` (PDF de listas largas), `pdfjs-dist` / `pdf-lib` (visor y división de páginas PDF en Modo Lote de vouchers), cliente/driver Google Drive API v3 con OAuth 2.0 (para subida en cola de vouchers en `GestionTalleres`).
 - **Testing:** Pest (`RefreshDatabase`).
 
 ---
@@ -39,7 +39,7 @@ Este archivo es el contrato técnico y funcional obligatorio (equivalente a `REG
     - `Http/Requests/` — Un `FormRequest` de validación por acción de escritura.
     - `Policies/` — Autorización basada en permisos del `rol_activo`.
     - `Imports/` y `Exports/` — Clases de `maatwebsite/excel` (cuando el módulo importe/exporte Excel).
-    - `Reports/` y `Resources/views/pdf/` — Generadores de PDF (`barryvdh/laravel-dompdf`) y sus plantillas Blade cargadas automáticamente con namespace `{modulo_snake}::pdf.{vista}` por `ModuloServiceProvider`.
+    - `Reports/` y `Resources/views/pdf/` — Generadores de PDF (`barryvdh/laravel-dompdf`) y sus plantillas Blade cargadas automáticamente con namespace `{modulo_snake}::pdf.{vista}` por `ModuloServiceProvider`. **Listas que pueden tener cientos o miles de filas** (deudores, nómina, derivaciones) NO usan dompdf: usan `Shared/Support/PdfTablaRapida` (FPDF, escribe fila por fila). Con dompdf, 650 deudores pasaban el límite de 30 s del servidor. Todo reporte nuevo de listas debe usar `PdfTablaRapida` y tener una prueba con miles de filas (ver `tests/Feature/Shared/PdfListasLargasTest.php`).
     - `Jobs/` — Tareas en cola del módulo (ej. subida a Google Drive).
     - `Console/Commands/` — Comandos Artisan propios del módulo (delgados: solo llaman a sus Services).
     - `Contracts/`, `Events/` y `Listeners/` — Únicas puertas de comunicación con otros módulos.
