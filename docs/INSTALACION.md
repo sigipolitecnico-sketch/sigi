@@ -19,7 +19,8 @@ Se arman con `bash scripts/empaquetar.sh` (ver al final).
 ## 1. Servidor nuevo (con los datos del colegio)
 
 **Requisitos del servidor**
-- **Ubuntu 22.04 o 24.04** de 64 bits (si el proveedor ofrece varios sistemas, elegir *Ubuntu 24.04 LTS*).
+- **Ubuntu 22.04 o 24.04** de 64 bits, procesador Intel/AMD (si el proveedor ofrece varios sistemas,
+  elegir *Ubuntu 24.04 LTS*). Puede ser un servidor nuevo o uno que ya tenga Moodle u otros sistemas.
 - 2 GB de RAM, 2 núcleos y **20 GB libres** de disco. Acceso con un usuario que tenga `sudo`.
 - Internet (para instalar PHP, PostgreSQL y Nginx, y para Google Drive).
 
@@ -33,6 +34,10 @@ Se arman con `bash scripts/empaquetar.sh` (ver al final).
    sudo bash scripts/instalar-produccion.sh
    ```
    - Sin más opciones, SIGI queda en `http://IP-DEL-SERVIDOR`.
+   - **Si el servidor ya tiene otros sistemas** (Moodle u otros sitios en Nginx, o Apache en el
+     puerto 80), el instalador lo detecta y publica SIGI en **su propio puerto** (`8085` o el siguiente
+     libre): `http://IP-DEL-SERVIDOR:8085`. No toca los otros sitios, su PHP ni su base de datos.
+     Se puede forzar con `--puerto 8090`. Si hay firewall, abrir ese puerto (`sudo ufw allow 8085/tcp`).
    - Si el colegio tiene un dominio que **ya apunta** a la IP del servidor (registro DNS tipo A):
      `sudo bash scripts/instalar-produccion.sh --dominio sigi.colegio.edu.pe` → activa **https** solo.
 3. Al final aparece el **Diagnóstico**: todo debe salir con ✔, en especial
@@ -40,7 +45,8 @@ Se arman con `bash scripts/empaquetar.sh` (ver al final).
 4. Borrar el `.tar.gz` del servidor (tiene datos personales).
 
 **Qué instala** (sin tocar otros sistemas que hubiera en el servidor): PHP 8.4-FPM con su propio
-socket, PostgreSQL 16 (base `sigi_produccion`), Nginx (solo `sigi.conf`), la cola de trabajos como
+socket, PostgreSQL 16 (base `sigi_produccion`; si ya hay un PostgreSQL 16+ lo reutiliza, y si hay uno
+más antiguo instala el 16 al lado, en otro puerto), Nginx (solo `sigi.conf`), la cola de trabajos como
 servicio `sigi-queue` (sube los vouchers a Drive) y el cron de tareas programadas.
 Se puede ejecutar otra vez sin romper nada: si la base ya tiene datos, **no** la vuelve a restaurar.
 
