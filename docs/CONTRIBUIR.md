@@ -1,5 +1,7 @@
 # Guía para practicantes: cómo mejorar SIGI
 
+> **Guía completa:** `docs/manuales/02-GUIA-PARA-PRACTICANTES.md` (tecnologías, reglas, cómo crear o modificar módulos y cómo actualizar el sistema en uso sin dañar los datos). Protección de datos: `docs/manuales/03-PROTECCION-DE-DATOS.md`.
+
 ## Versiones
 
 - **`v1.0` es la versión original entregada al colegio. Está protegida: no se borra ni se modifica.**
@@ -10,7 +12,7 @@
 - En el servidor se actualiza con `scripts/actualizar-servidor.sh` (ver `docs/INSTALACION.md`, sección 3).
 
 ```bash
-git clone https://github.com/<cuenta-del-colegio>/sigi.git
+git clone https://github.com/sigipolitecnico-sketch/sigi.git
 cd sigi
 git checkout -b mejora/nombre-corto      # rama para tu cambio
 # ... programar, probar ...

@@ -14,7 +14,7 @@ Ver **`docs/INSTALACION.md`**: instalador de un comando para un servidor Ubuntu 
 datos del colegio y Google Drive), instalador de Windows de doble clic (plan B) y cómo actualizar.
 Los paquetes con datos se arman con `bash scripts/empaquetar.sh` y **no** van en GitHub.
 
-¿Quieres mejorar SIGI? Lee **`docs/CONTRIBUIR.md`** (versiones, cómo preparar tu PC y reglas).
+¿Quieres mejorar SIGI? Lee **`docs/manuales/02-GUIA-PARA-PRACTICANTES.md`**.
 
 ## Entorno de desarrollo en Windows (primera vez)
 
@@ -65,4 +65,5 @@ En el servidor se activan con el cron `* * * * * php artisan schedule:run` (lo d
 - `docs/GUIA_MAESTRA_SIGI.md` — explicación del sistema en lenguaje sencillo.
 - `docs/ESPECIFICACION_FUNCIONAL.md`, `docs/ESQUEMA_BD.md`, `docs/CONEXIONES.md`, `docs/SISTEMA_DISENO.md` — especificación, base de datos, integración entre módulos y diseño.
 - `docs/INSTALACION.md` — instalar en un servidor Ubuntu o en Windows, actualizar y Google Drive.
-- `docs/CONTRIBUIR.md` — guía para practicantes: versiones, entorno y cómo agregar módulos.
+- `docs/manuales/` — descripción del sistema, guía para practicantes y protección de datos (también en Word/PDF en la entrega).
+- `docs/CONTRIBUIR.md` — resumen rápido para practicantes.

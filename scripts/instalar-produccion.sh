@@ -295,18 +295,23 @@ fi
 # -----------------------------------------------------------------------------
 paso "6/10 Dependencias PHP, compilacion y migraciones"
 chown -R "${USUARIO_APP}:www-data" "$RUTA"
+# www-data no tiene carpeta personal con permiso de escritura: composer y npm usan una temporal
+# (sin esto falla al instalar desde el codigo de GitHub, que viene sin vendor/ ni public/build)
+CASA_TMP="$(mktemp -d /tmp/sigi-compilar.XXXX)"; chown "$USUARIO_APP" "$CASA_TMP"
+como_app() { sudo -u "$USUARIO_APP" env HOME="$CASA_TMP" COMPOSER_HOME="$CASA_TMP/composer" "$@"; }
 if [[ ! -f vendor/autoload.php ]]; then
     if [[ ! -f composer.phar ]]; then
-        sudo -u "$USUARIO_APP" bash -c "curl -fsSL https://getcomposer.org/installer | ${PHP_BIN}"
+        como_app bash -c "curl -fsSL https://getcomposer.org/installer | ${PHP_BIN}"
     fi
-    sudo -u "$USUARIO_APP" ${PHP_BIN} composer.phar install --no-dev --optimize-autoloader --no-interaction
+    como_app ${PHP_BIN} composer.phar install --no-dev --optimize-autoloader --no-interaction
 fi
 
 if [[ ! -f public/build/manifest.json ]]; then
-    sudo -u "$USUARIO_APP" npm ci --no-audit --no-fund
-    sudo -u "$USUARIO_APP" npm run build
+    como_app npm ci --no-audit --no-fund
+    como_app npm run build
     rm -rf node_modules   # ahorra espacio: solo se necesita para compilar
 fi
+rm -rf "$CASA_TMP"
 
 grep -q '^APP_KEY=base64' .env || sudo -u "$USUARIO_APP" ${PHP_BIN} artisan key:generate --force
 

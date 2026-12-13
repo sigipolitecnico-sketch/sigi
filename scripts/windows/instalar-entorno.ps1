@@ -114,4 +114,9 @@ Ejecutar $Php @('artisan', 'migrate', '--seed', '--force')
 Ejecutar $Php @('artisan', 'sigi:demo')
 Ejecutar $Php @('artisan', 'sigi:diagnostico')
 
+# Atajo para la terminal Git Bash (VS Code): "source ../sigi-runtime/env.sh" pone php, psql y composer a mano
+$rtUnix = '/' + $Runtime.Substring(0,1).ToLower() + $Runtime.Substring(2).Replace('\', '/')
+$envSh = "R=$rtUnix`nexport PATH=`"`$R/php:`$R/pgsql/bin:`$PATH`"`nalias composer=`"php $($Runtime.Replace('\','/'))/composer.phar`"`n"
+[IO.File]::WriteAllText((Join-Path $Runtime 'env.sh'), $envSh)
+
 Write-Host "`nListo. Inicie SIGI con scripts\windows\iniciar-sigi.bat (usuario admin / admin)." -ForegroundColor Green

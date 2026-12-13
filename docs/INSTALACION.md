@@ -25,7 +25,7 @@ Se arman con `bash scripts/empaquetar.sh` (ver al final).
 - Internet (para instalar PHP, PostgreSQL y Nginx, y para Google Drive).
 
 **Pasos**
-1. Copiar `SIGI-Servidor.tar.gz` al servidor (WinSCP, MobaXterm o `scp`).
+1. Copiar `SIGI-Servidor.tar.gz` al servidor desde PowerShell de Windows: `scp C:\Entrega\SIGI-Servidor.tar.gz usuario@IP:`
 2. En el servidor:
    ```bash
    sudo mkdir -p /var/www && sudo tar -xzf SIGI-Servidor.tar.gz -C /var/www
@@ -67,8 +67,25 @@ Cuando un practicante publique una versión nueva en GitHub (por ejemplo `v2.0`)
    ```bash
    cd /tmp/sigi-nuevo && sudo bash scripts/actualizar-servidor.sh /var/www/sigi
    ```
-   Conserva `.env` (claves y Drive) y `storage/` (archivos), aplica las migraciones nuevas (nunca borran
-   datos) y deja la versión anterior en `/var/www/sigi-anterior` por si hay que volver atrás.
+   Antes de cambiar nada guarda **una copia de la base** en `/var/backups/sigi/antes-de-actualizar.dump`
+   (una sola; se reemplaza en cada actualización). Conserva `.env` (claves y Drive) y `storage/` (archivos),
+   aplica las migraciones nuevas (nunca borran datos) y deja la versión anterior en `/var/www/sigi-anterior`
+   por si hay que volver atrás (instrucciones al inicio de `scripts/actualizar-servidor.sh`). Si la versión
+   viene de GitHub sin compilar, instala Node.js y compila la interfaz sola.
+
+## 3b. Mudar SIGI a otro servidor (con sus datos)
+
+1. En el servidor **actual**: `sudo bash /var/www/sigi/scripts/exportar-datos-servidor.sh`. Crea
+   `/root/sigi-datos-AAAAMMDD-HHMM.tar.gz` con `datos/` (copia de la base, `APP_KEY` y claves de Drive, y
+   archivos del servidor). **Confidencial.**
+2. Copiarlo al servidor nuevo con `scp` (desde PowerShell o desde el servidor actual).
+3. En el servidor **nuevo**, con la última versión de GitHub descomprimida en `/var/www/sigi`:
+   ```bash
+   sudo tar -xzf sigi-datos-*.tar.gz -C /var/www/sigi      # crea /var/www/sigi/datos
+   cd /var/www/sigi && sudo bash scripts/instalar-produccion.sh
+   ```
+   El instalador restaura la base, las claves y los archivos (igual que con el paquete de entrega).
+4. Revisar el diagnóstico y borrar el `.tar.gz` y la carpeta `datos/` en **ambos** servidores.
 
 ## 4. Google Drive (vouchers y constancias)
 

@@ -69,7 +69,7 @@ find "$S/scripts" -name '*.sh' -exec sed -i 's/\r$//' {} +
 cat > "$S/LEEME-INSTALAR.txt" <<'EOF'
 SIGI - Instalacion en un servidor nuevo (Ubuntu 22.04 o 24.04, con internet)
 ============================================================================
-1. Copie SIGI-Servidor.tar.gz al servidor (por ejemplo con WinSCP o MobaXterm).
+1. Copie SIGI-Servidor.tar.gz al servidor (desde PowerShell: scp SIGI-Servidor.tar.gz usuario@IP:).
 2. En el servidor ejecute:
       sudo mkdir -p /var/www && sudo tar -xzf SIGI-Servidor.tar.gz -C /var/www
       sudo mv /var/www/SIGI-Servidor /var/www/sigi
